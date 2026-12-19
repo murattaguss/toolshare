@@ -291,17 +291,18 @@ CREATE TRIGGER trg_update_user_trust_score
 
 
 -- ÖRNEK VERİLER
+-- Demo şifreleri: admin -> admin123, diğer kullanıcılar -> user123
 INSERT INTO users (username, email, password_hash, role, trust_score) VALUES
-('admin', 'admin@toolshare.com', 'pbkdf2:sha256:260000$admin123', 'admin', 5.00),
-('ahmet_yilmaz', 'ahmet@email.com', 'pbkdf2:sha256:260000$user123', 'user', 4.50),
-('mehmet_demir', 'mehmet@email.com', 'pbkdf2:sha256:260000$user123', 'user', 4.20),
-('ayse_kaya', 'ayse@email.com', 'pbkdf2:sha256:260000$user123', 'user', 4.80),
-('fatma_celik', 'fatma@email.com', 'pbkdf2:sha256:260000$user123', 'user', 3.90),
-('ali_ozturk', 'ali@email.com', 'pbkdf2:sha256:260000$user123', 'user', 4.10),
-('zeynep_arslan', 'zeynep@email.com', 'pbkdf2:sha256:260000$user123', 'user', 4.60),
-('mustafa_sahin', 'mustafa@email.com', 'pbkdf2:sha256:260000$user123', 'user', 3.70),
-('elif_yildiz', 'elif@email.com', 'pbkdf2:sha256:260000$user123', 'user', 4.40),
-('emre_aksoy', 'emre@email.com', 'pbkdf2:sha256:260000$user123', 'user', 4.00);
+('admin', 'admin@toolshare.com', 'pbkdf2_sha256$260000$ab32cc1755567d03c4a3ad5fbcb6d31d$aefe8c63fc669f0e18e16f942f7f82ec13407f1ae257549a1e409018aa95f4f3', 'admin', 5.00),
+('ahmet_yilmaz', 'ahmet@email.com', 'pbkdf2_sha256$260000$4dfa3904f9877bcea155fffd5d2110fa$d186154adc62dcafad85d4c035eab403b3988a758c4d6ba05c34f2db31f85be9', 'user', 4.50),
+('mehmet_demir', 'mehmet@email.com', 'pbkdf2_sha256$260000$4dfa3904f9877bcea155fffd5d2110fa$d186154adc62dcafad85d4c035eab403b3988a758c4d6ba05c34f2db31f85be9', 'user', 4.20),
+('ayse_kaya', 'ayse@email.com', 'pbkdf2_sha256$260000$4dfa3904f9877bcea155fffd5d2110fa$d186154adc62dcafad85d4c035eab403b3988a758c4d6ba05c34f2db31f85be9', 'user', 4.80),
+('fatma_celik', 'fatma@email.com', 'pbkdf2_sha256$260000$4dfa3904f9877bcea155fffd5d2110fa$d186154adc62dcafad85d4c035eab403b3988a758c4d6ba05c34f2db31f85be9', 'user', 3.90),
+('ali_ozturk', 'ali@email.com', 'pbkdf2_sha256$260000$4dfa3904f9877bcea155fffd5d2110fa$d186154adc62dcafad85d4c035eab403b3988a758c4d6ba05c34f2db31f85be9', 'user', 4.10),
+('zeynep_arslan', 'zeynep@email.com', 'pbkdf2_sha256$260000$4dfa3904f9877bcea155fffd5d2110fa$d186154adc62dcafad85d4c035eab403b3988a758c4d6ba05c34f2db31f85be9', 'user', 4.60),
+('mustafa_sahin', 'mustafa@email.com', 'pbkdf2_sha256$260000$4dfa3904f9877bcea155fffd5d2110fa$d186154adc62dcafad85d4c035eab403b3988a758c4d6ba05c34f2db31f85be9', 'user', 3.70),
+('elif_yildiz', 'elif@email.com', 'pbkdf2_sha256$260000$4dfa3904f9877bcea155fffd5d2110fa$d186154adc62dcafad85d4c035eab403b3988a758c4d6ba05c34f2db31f85be9', 'user', 4.40),
+('emre_aksoy', 'emre@email.com', 'pbkdf2_sha256$260000$4dfa3904f9877bcea155fffd5d2110fa$d186154adc62dcafad85d4c035eab403b3988a758c4d6ba05c34f2db31f85be9', 'user', 4.00);
 
 
 INSERT INTO tools (owner_id, name, description, category, status) VALUES

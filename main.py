@@ -8,8 +8,10 @@ from sqlalchemy.exc import SQLAlchemyError
 from typing import Optional
 from datetime import date
 import os
+import uuid
 
 from database import get_db, execute_raw_sql, execute_function
+from auth import hash_password, verify_password
 
 # FastAPI uygulamasını başlat
 app = FastAPI(
@@ -93,12 +95,11 @@ async def login(
     """
     try:
         result = db.execute(
-            text("SELECT user_id, username, role, trust_score FROM users WHERE username = :username"),
+            text("SELECT user_id, username, role, trust_score, password_hash FROM users WHERE username = :username"),
             {"username": username}
         ).fetchone()
         
-        if result:
-            import uuid
+        if result and verify_password(password, result[4]):
             session_id = str(uuid.uuid4())
             user_sessions[session_id] = {
                 "user_id": result[0],
@@ -107,12 +108,12 @@ async def login(
                 "trust_score": float(result[3]) if result[3] else 0.0
             }
             response = RedirectResponse(url="/dashboard", status_code=303)
-            response.set_cookie("session_id", session_id)
+            response.set_cookie("session_id", session_id, httponly=True, samesite="lax")
             return response
         else:
             return RedirectResponse(url="/?error=Geçersiz kullanıcı adı veya şifre", status_code=303)
     except SQLAlchemyError as e:
-        return RedirectResponse(url=f"/?error=Veritanabı hatası: {str(e)}", status_code=303)
+        return RedirectResponse(url=f"/?error=Veritabanı hatası: {str(e)}", status_code=303)
 
 
 @app.post("/register")
@@ -141,7 +142,7 @@ async def register(
                 INSERT INTO users (username, email, password_hash, role)
                 VALUES (:username, :email, :password, 'user')
             """),
-            {"username": username, "email": email, "password": password}
+            {"username": username, "email": email, "password": hash_password(password)}
         )
         db.commit()
         return RedirectResponse(url="/?message=Kayıt başarılı! Lütfen giriş yapın.", status_code=303)
@@ -263,7 +264,7 @@ async def dashboard(request: Request, db: Session = Depends(get_db)):
         all_tools = []
         if user["role"] == "admin":
             all_users = db.execute(
-                text("SELECT * FROM users ORDER BY user_id")
+                text("SELECT user_id, username, email, role, trust_score FROM users ORDER BY user_id")
             ).fetchall()
             all_tools = db.execute(
                 text("""

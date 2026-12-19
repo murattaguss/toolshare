@@ -47,16 +47,15 @@ export DATABASE_URL="postgresql+psycopg://postgres:yourpassword@localhost:5432/t
 
 ## Demo accounts
 
-| Username | Role |
-|---|---|
-| `admin` | admin |
-| `ahmet_yilmaz`, `ayse_kaya`, ... | user |
+| Username | Password | Role |
+|---|---|---|
+| `admin` | `admin123` | admin |
+| `ahmet_yilmaz`, `ayse_kaya`, ... | `user123` | user |
+
+Passwords are stored as salted PBKDF2-SHA256 hashes ([`auth.py`](auth.py)).
 
 ## Known limitations
 
-This was a course project focused on the database, so some parts are kept simple:
-
-- Login only checks the username. Passwords are not verified, and the seed data stores placeholder hashes.
 - Sessions are kept in memory, so restarting the server logs everyone out.
 
 ## Tech

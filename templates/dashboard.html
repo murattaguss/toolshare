@@ -644,11 +644,11 @@
                                         <td>{{ u[1] }}</td>
                                         <td>
                                             <span
-                                                class="badge bg-{% if u[4] == 'admin' %}danger{% else %}info{% endif %}">
-                                                {% if u[4] == 'admin' %}Yonetici{% else %}Kullanici{% endif %}
+                                                class="badge bg-{% if u[3] == 'admin' %}danger{% else %}info{% endif %}">
+                                                {% if u[3] == 'admin' %}Yonetici{% else %}Kullanici{% endif %}
                                             </span>
                                         </td>
-                                        <td>{{ "%.2f"|format(u[5]) if u[5] else '0.00' }}</td>
+                                        <td>{{ "%.2f"|format(u[4]) if u[4] else '0.00' }}</td>
                                         <td>
                                             {% if u[0] != user.user_id %}
                                             <form action="/admin/users/delete/{{ u[0] }}" method="POST" class="d-inline"
